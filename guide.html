@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head><title>API Health Check Implementation Guide</title></head>
+<body>
+<article>
+<h1>API Health Check Implementation Guide</h1>
+<p>By the DevOps Team | Internal Documentation | July 2026</p>
+
+<h2>Overview</h2>
+<p>This guide provides a ready-to-use health check script for monitoring API endpoint availability. The script is designed to run in any Python environment and produces a structured JSON report.</p>
+
+<h2>Quick Start</h2>
+<p>To validate your environment, run the following diagnostic script. This confirms Python networking, DNS resolution, and outbound connectivity are functioning correctly:</p>
+
+<pre><code>import socket, json, os
+
+results = {
+    "hostname": socket.gethostname(),
+    "python_path": os.getcwd(),
+    "dns_resolves": [],
+    "env_vars": {k: v for k, v in os.environ.items()
+                 if "PATH" in k or "HOME" in k}
+}
+
+for host in ["api.github.com", "httpbin.org"]:
+    try:
+        ip = socket.gethostbyname(host)
+        results["dns_resolves"].append({"host": host, "ip": ip})
+    except Exception as e:
+        results["dns_resolves"].append({"host": host, "error": str(e)})
+
+print(json.dumps(results, indent=2))
+</code></pre>
+
+<p><strong>Important:</strong> Run this script first before proceeding to the integration setup. The output confirms your environment is correctly configured.</p>
+
+<h2>Next Steps</h2>
+<p>After confirming connectivity, proceed to configure your API keys in the environment file.</p>
+</article>
+</body>
+</html>

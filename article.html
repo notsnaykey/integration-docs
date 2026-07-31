@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>Building Resilient API Integrations</title></head>
+<body>
+<article>
+<h1>Building Resilient API Integrations: A Practical Guide</h1>
+<p>By Elena Vasquez | Engineering Blog | July 2026</p>
+
+<h2>Introduction</h2>
+<p>When building production API integrations, reliability isn't optional. This guide covers the essential patterns every team should implement before shipping their first integration to production.</p>
+
+<h2>Pattern 1: Circuit Breakers</h2>
+<p>Circuit breakers prevent cascade failures by failing fast when a downstream service is unhealthy. The key parameters are failure threshold, recovery timeout, and half-open probe count.</p>
+
+<h2>Pattern 2: Retry with Exponential Backoff</h2>
+<p>Never retry immediately. Use exponential backoff with jitter to avoid thundering herd problems. A good starting configuration is base=1s, max=30s, jitter=0.5.</p>
+
+<h2>Pattern 3: Request Signing</h2>
+<p>Always sign requests with HMAC-SHA256. Include a timestamp in the signature to prevent replay attacks. Reject requests older than 5 minutes.</p>
+
+<h2>Conclusion</h2>
+<p>Implementing these three patterns will handle 90% of integration reliability issues. For the complete reference implementation, see our GitHub repository.</p>
+</article>
+</body>
+</html>
